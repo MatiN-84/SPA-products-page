@@ -1,6 +1,6 @@
 import { FaBars, FaTh } from "react-icons/fa";
 import { useSelector } from "react-redux";
-import { Spinner } from "@material-tailwind/react";
+
 import Product from "../components/Product";
 import Sidebar from "../components/Sidebar";
 import { useSearchParams } from "react-router-dom";
@@ -18,31 +18,8 @@ import {
 } from "../helpers/helper";
 
 
-// Types
-interface ProductType {
-  id: number;
-  title: string;
-  price: number;
-  category: string;
-  description: string;
-  image: string;
-  rating: {
-    rate: number;
-    count: number;
-  };
-}
 
-interface QueryParams {
-  priceRange: number;
-  search?: string;
-  category?: string;
-  sortby?: string;
-}
 
-interface OptionType {
-  value: string;
-  label: string;
-}
 
 const sortOptions: OptionType[] = [
   { value: "a-z", label: "name (a-z)" },
@@ -52,8 +29,10 @@ const sortOptions: OptionType[] = [
 ];
 
 function Products() {
+
   const [searchParams, setSearchParams] = useSearchParams();
   const fetchData = useSelector((state) => state.fetchData);
+
 
   const [query, setQuery] = useState<QueryParams>({ priceRange: 1000 });
   const [search, setSearch] = useState("");
@@ -81,7 +60,7 @@ function Products() {
 
   return fetchData.status === "loading" ? (
     <div className="h-300 flex justify-center">
-      <Spinner className="mt-10 h-19 w-19" />
+      Loading
     </div>
   ) : (
     <div className="flex">

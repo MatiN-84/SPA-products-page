@@ -1,5 +1,5 @@
 import { FaTruck, FaCreditCard, FaUndoAlt } from "react-icons/fa";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface Service {
   icon: ReactNode;

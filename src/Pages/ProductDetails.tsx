@@ -7,7 +7,7 @@ import {
   addProduct,
   increaseNumberOfProducts,
 } from "../features/Cart/cartSlice";
-import { Spinner } from "@material-tailwind/react";
+
 function ProductDetails() {
   const dispatch = useDispatch();
   const cartData = useSelector((data) => data.cartData);
@@ -93,7 +93,7 @@ function ProductDetails() {
         </>
       ) : (
         <div className="">
-          <Spinner className="mt-10 h-19 w-19 " />
+          Loading
         </div>
       )}
     </div>

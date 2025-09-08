@@ -1,27 +1,6 @@
-// types/cart.ts
-export interface Product {
-  id: number;
-  title: string;
-  price: number;
-  category: string;
-  description: string;
-  image: string;
-  rating: {
-    rate: number;
-    count: number;
-  };
-}
 
-export interface CartProduct {
-  product: Product;
-  count: number;
-}
 
-export interface CartState {
-  cartProducts: CartProduct[];
-  totalItems: number;
-  totalPrice: string;
-}
+
 
 
 import React from "react";
