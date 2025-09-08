@@ -2,9 +2,10 @@ import { useSelector } from "react-redux";
 
 import Services from "../components/Services.tsx";
 import MostPopular from "../components/MostPopular.tsx";
+import type { SelectorT } from "../Constants/types.ts";
 
 function HomePage() {
-  const data = useSelector((state) => state.fetchData.items);
+  const data = useSelector((state: SelectorT) => state.fetchData.items);
 
   return (
     <div className="relative overflow-hidden mt-20 ">

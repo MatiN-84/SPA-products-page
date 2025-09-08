@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import  { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import HomePage from "./Pages/HomePage.js";
 import About from "./Pages/About.js";
@@ -8,9 +8,10 @@ import Products from "./Pages/Products.js";
 import Layout from "./Layout/Layout.js";
 import { useDispatch } from "react-redux";
 import { fetchProducts } from "./features/fetch/fetchSlice.js";
+import type { AppDispatch } from "./app/store.js";
 function App() {
 
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch(fetchProducts());

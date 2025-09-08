@@ -1,4 +1,4 @@
-interface ProductT{
+export interface ProductT{
   id: number;
   title: string;
   price: number;
@@ -24,7 +24,7 @@ export interface OptionT {
   label: string;
 }
 
-interface FetchDataT{
+export interface FetchDataT{
   status: "idle" | "loading" | "succeeded" | "failed";
   items: ProductT[];
   error: string | null;

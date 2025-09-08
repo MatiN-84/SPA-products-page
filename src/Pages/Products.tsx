@@ -1,6 +1,5 @@
 import { FaBars, FaTh } from "react-icons/fa";
 import { useSelector } from "react-redux";
-
 import Product from "../components/Product";
 import Sidebar from "../components/Sidebar";
 import { useSearchParams } from "react-router-dom";
@@ -16,12 +15,13 @@ import {
   searchProducts,
   sortTheProducts,
 } from "../helpers/helper";
+import type { OptionT, ProductT, QueryT, SelectorT } from "../Constants/types";
 
 
 
 
 
-const sortOptions: OptionType[] = [
+const sortOptions: OptionT[] = [
   { value: "a-z", label: "name (a-z)" },
   { value: "z-a", label: "name (z-a)" },
   { value: "highest", label: "price (highest)" },
@@ -31,12 +31,12 @@ const sortOptions: OptionType[] = [
 function Products() {
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const fetchData = useSelector((state) => state.fetchData);
+  const fetchData = useSelector((state:SelectorT) => state.fetchData);
 
 
-  const [query, setQuery] = useState<QueryParams>({ priceRange: 1000 });
+  const [query, setQuery] = useState<QueryT>({ priceRange: 1000 });
   const [search, setSearch] = useState("");
-  const [displayed, setDisplayed] = useState<ProductType[]>([]);
+  const [displayed, setDisplayed] = useState<ProductT[]>([]);
   const [productCounter, setProductCounter] = useState(0);
   const [productsDisplayStyle, setProductsDisplayStyle] = useState<"GRID" | "LIST">("GRID");
 
@@ -46,7 +46,7 @@ function Products() {
   }, [fetchData, searchParams]);
 
   useEffect(() => {
-    setSearchParams(query);
+    setSearchParams(query as URLSearchParams);
     setSearch(query.search || "");
 
     let finalProducts = searchProducts(fetchData.items, query.search);

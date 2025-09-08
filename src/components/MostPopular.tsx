@@ -1,24 +1,15 @@
-import React from "react";
+
 import { give3PupolarProducts } from "../helpers/helper";
 import Product from "./Product";
+import type { ProductT } from "../Constants/types";
 
-interface ProductType {
-  id: number;
-  title: string;
-  price: number;
-  image: string;
-  rating: {
-    rate: number;
-    count: number;
-  };
-}
 
 interface MostPopularProps {
-  data: ProductType[];
+  data: ProductT[];
 }
 
-const MostPopular: React.FC<MostPopularProps> = ({ data }) => {
-  const topRatedProducts: ProductType[] = give3PupolarProducts(data);
+const MostPopular = ({ data }: MostPopularProps) => {
+  const topRatedProducts: ProductT[] = give3PupolarProducts(data);
 
   return (
     <div className="mt-13">

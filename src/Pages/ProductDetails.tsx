@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { FiPlus, FiMinus } from "react-icons/fi";
@@ -7,30 +7,31 @@ import {
   addProduct,
   increaseNumberOfProducts,
 } from "../features/Cart/cartSlice";
+import type { CartProductT, SelectorT } from "../Constants/types";
 
 function ProductDetails() {
   const dispatch = useDispatch();
-  const cartData = useSelector((data) => data.cartData);
+  const cartData = useSelector((data: SelectorT) => data.cartData);
 
   const id = useParams().id;
-  const data = useSelector((data) => data.fetchData.items);
+  const data = useSelector((data: SelectorT) => data.fetchData.items);
 
   const [numberOfProduct, setNumberOfProduct] = useState(1);
   const product = findDetails(id, data);
   const clickHandler = () => {
-    const productInCart = cartData.cartProducts.find(
-      (item) => item.product.id === +id
-    );
+    let productInCart = null;
+    if (id) {
+      productInCart = cartData.cartProducts.find(
+        (item: CartProductT) => item.product.id === +id
+      );
+    }
 
     if (!productInCart) {
       dispatch(addProduct(product));
-      dispatch(increaseNumberOfProducts({ id, number: numberOfProduct-1 }));
-
+      dispatch(increaseNumberOfProducts({ id, number: numberOfProduct - 1 }));
     } else if (productInCart) {
       dispatch(increaseNumberOfProducts({ id, number: numberOfProduct }));
     }
-
-
   };
 
   return (
@@ -67,14 +68,16 @@ function ProductDetails() {
               <div className="mt-15 flex items-center text-[60px]">
                 <span
                   className="cursor-pointer bg-red-500 rounded-2xl"
-                  onClick={(e) =>{setNumberOfProduct((prev) => prev - 1)} }
+                  onClick={() => {
+                    setNumberOfProduct((prev) => prev - 1);
+                  }}
                 >
                   <FiMinus color="white" size={40} />
                 </span>
                 <span className="m-4">{numberOfProduct}</span>
                 <span
                   className="cursor-pointer bg-green-500 rounded-2xl"
-                  onClick={(e) => setNumberOfProduct((prev) => prev + 1)}
+                  onClick={() => setNumberOfProduct((prev) => prev + 1)}
                 >
                   <FiPlus color="white" size={40} />
                 </span>
@@ -92,9 +95,7 @@ function ProductDetails() {
           </div>
         </>
       ) : (
-        <div className="">
-          Loading
-        </div>
+        <div className="">Loading</div>
       )}
     </div>
   );

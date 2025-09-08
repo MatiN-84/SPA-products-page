@@ -1,13 +1,13 @@
-import React from "react";
 import "./test.css";
 import { MdShoppingCart } from "react-icons/md";
 import { MdStore } from "react-icons/md";
 import { NavLink } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-function Layout({ children }) {
-  const cartProductsNumber = useSelector(data=> data.cartData.totalItems)
-  
+import type { SelectorT } from "../Constants/types";
+function Layout({ children }: { children: React.ReactNode }) {
+  const cartProductsNumber = useSelector((data: SelectorT) => data.cartData.totalItems)
+
   const MENU = [
     { name: "Home", path: "/Homepage" },
     { name: "Products", path: "/products" },

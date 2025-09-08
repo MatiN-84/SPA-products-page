@@ -8,12 +8,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import BuyedProduct from "../components/BuyedProduct";
 import { clearAll } from "../features/Cart/cartSlice";
+import type { CartProductT, SelectorT } from "../Constants/types";
 
 
 const Cart: React.FC = () => {
   const dispatch = useDispatch();
 
-  const cartData = useSelector((state) => state.cartData);
+  const cartData = useSelector((state: SelectorT) => state.cartData);
 
   return (
     <div className="flex justify-around pt-5 mb-75">
@@ -32,7 +33,7 @@ const Cart: React.FC = () => {
         <>
           <div className="w-120">
             <div>
-              {cartData.cartProducts.map((item, index) => (
+              {cartData.cartProducts.map((item: CartProductT, index: number) => (
                 <BuyedProduct key={index} item={item} />
               ))}
             </div>

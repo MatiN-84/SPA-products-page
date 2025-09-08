@@ -1,19 +1,14 @@
 import React from "react";
 import categories from "../Constants/categories";
 import { createQueryObject } from "../helpers/helper";
+import type { QueryT } from "../Constants/types";
 
-interface Query {
-  category?: string;
-  search?: string;
-  priceRange?: number;
-  [key: string]: string | number | undefined;
-}
 
 interface SidebarProps {
-  setQuery: React.Dispatch<React.SetStateAction<Query>>;
+  setQuery:  React.Dispatch<React.SetStateAction<QueryT>>
   search: string;
   setSearch: React.Dispatch<React.SetStateAction<string>>;
-  query: Query;
+  query: QueryT;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ setQuery, search, setSearch, query }) => {

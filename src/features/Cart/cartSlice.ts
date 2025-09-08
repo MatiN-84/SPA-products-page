@@ -1,37 +1,26 @@
-import { createSlice, current } from "@reduxjs/toolkit";
-
-interface Product {
-  id:number|string;
-  price:number;
-}
-
-interface CartItem {
-  product:Product;
-  count:number;
-}
-interface CartState {
-  cartProducts: CartItem[];
-  totalItems: number;
-  totalPrice: number;
-}
+import { createSlice } from "@reduxjs/toolkit";
+import type { CartStateT } from "../../Constants/types";
 
 
-const savedState =  JSON.parse(localStorage.getItem("state") )
+
+
+const savedStateStr = localStorage.getItem("state");
+const savedState = savedStateStr ? JSON.parse(savedStateStr) : null;
 console.log(savedState);
 
 
-const initialState :CartState = {
+const initialState :CartStateT = {
   cartProducts: savedState?.cartProducts|| [],
   totalItems: savedState?.totalItems||0,
   totalPrice:savedState?.totalPrice|| 0,
 };
 
 
-const setProductsToLocalStorage = (state:CartState) => {
+const setProductsToLocalStorage = (state:CartStateT) => {
   console.log(state);
   localStorage.setItem("state", JSON.stringify(state));
 }
-const calculateTotals = (state:CartState) => {
+const calculateTotals = (state:CartStateT) => {
   state.totalItems = state.cartProducts.reduce(
     (sum, current) => sum + current.count,
     0
@@ -56,18 +45,20 @@ const cartSlice = createSlice({
       state.cartProducts=newProducts
       calculateTotals(state);
     },
-    increaseNumberOfProducts: (state, action) => {
+    increaseNumberOfProducts: (state:CartStateT, action) => {
       const product = state.cartProducts.find((item) => {
         return item.product.id == +action.payload.id;
       });
-      product.count += +action.payload.number;
+      if (product) {
+        product.count += +action.payload.number;
+      }
       calculateTotals(state);
     },
-    decreaseNumofProducts: (state, action) => {
+    decreaseNumofProducts: (state:CartStateT, action) => {
       const product = state.cartProducts.find((item) => {
         return item.product.id == +action.payload.id;
       });
-      if(product.count!==1){
+      if(product&&product.count!==1){
         product.count -= 1;
         calculateTotals(state);
       }
