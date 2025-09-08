@@ -67,7 +67,7 @@ function Products() {
       <Sidebar search={search} setQuery={setQuery} setSearch={setSearch} query={query} />
 
       <div className="w-[1050px] ml-[250px]">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 px-18">
           <div className="flex gap-2">
             <FaTh
               className={`${productsDisplayStyle === "GRID" ? "border-2 border-green-700" : ""} 

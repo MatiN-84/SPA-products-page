@@ -1,23 +1,17 @@
-import React from "react";
+
 import { shortProducts } from "../helpers/helper";
 import { Link } from "react-router-dom";
+import type { ProductT } from "../Constants/types";
 
-interface ProductType {
-  id: number;
-  title: string;
-  price: number;
-  image: string;
-  description: string;
-}
 
 type DisplayStyle = "GRID" | "LIST";
 
 interface ProductProps {
-  item: ProductType;
+  item: ProductT;
   displayStyle: DisplayStyle;
 }
 
-const Product: React.FC<ProductProps> = ({ item, displayStyle }) => {
+const Product = ({ item, displayStyle }: ProductProps) => {
   return (
     <div
       className={
